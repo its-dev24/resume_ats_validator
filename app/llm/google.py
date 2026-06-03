@@ -1,11 +1,8 @@
 from google import genai
-import os
-from dotenv import load_dotenv
-
-load_dotenv(".env", override=True)
+from app.utils import get_env_variable
 
 
 async def generate_google_client():
 
-    client = genai.Client(api_key=os.getenv("GEMINI_API_KEY"))
+    client = genai.Client(api_key=get_env_variable("GEMINI_API_KEY"))
     return client

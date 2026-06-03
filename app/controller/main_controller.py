@@ -1,11 +1,14 @@
 from app.llm.google import generate_google_client
-import json
+from app.utils import get_env_variable
 
 
 async def identify_section():
+    """
+    This function does an LLM call with the Resume content to identify sections
+    """
     client = await generate_google_client()
     response = client.models.generate_content(
-        model="gemini-3.1-flash-lite",
+        model=get_env_variable(name="GEMINI_SECTION_MODEL"),
         contents=""""Analyze the resume and extract all sections.
 
 Rules:
@@ -91,3 +94,9 @@ exercises and hands-on labs.
     )
     response_data: str = response.text or ""
     return response_data
+
+
+async def call_scorer():
+    # TODO
+    # Add the logic to score the resume based on sections
+    pass
