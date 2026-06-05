@@ -1,5 +1,6 @@
 from app.llm.google import generate_google_client
 from app.utils import get_env_variable
+from app.prompts import static_prompt
 
 
 async def identify_section():
@@ -96,7 +97,14 @@ exercises and hands-on labs.
     return response_data
 
 
-async def call_scorer():
+async def call_scorer(resume_json: str):
     # TODO
     # Add the logic to score the resume based on sections
-    pass
+    client = await generate_google_client()
+    response = client.models.generate_content(
+        model=get_env_variable(name="GEMINI_SECTION_MODEL"),
+        contents=f"{static_prompt.RESUME_SCORER_PROMPT} {resume_json}",
+    )
+
+    response_data: str = response.text or ""
+    return response_data
