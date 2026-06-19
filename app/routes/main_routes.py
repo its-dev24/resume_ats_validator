@@ -1,5 +1,6 @@
 from fastapi import APIRouter
 from app.controller import main_controller
+import json
 
 main_router = APIRouter()
 
@@ -14,4 +15,4 @@ async def generate_response():
     section_details = await main_controller.identify_section()
     print(section_details)
     scored_data = await main_controller.call_scorer(resume_json=section_details)
-    print(f"Scored Resume \n{scored_data}")
+    return json.loads(scored_data)

@@ -10,43 +10,7 @@ async def identify_section():
     client = await generate_google_client()
     response = client.models.generate_content(
         model=get_env_variable(name="GEMINI_SECTION_MODEL"),
-        contents=""""Analyze the resume and extract all sections.
-
-Rules:
-1. Return valid JSON only.
-2. Do not return markdown.
-3. Preserve all content exactly as written.
-4. If a section contains multiple items, number them.
-5. Merge similar headings into a single section.
-   Example:
-   - Technical Skills
-   - Skills
-   - Core Competencies
-   should become "Skills".
-6. Use these canonical section names whenever possible:
-   - Contact Information
-   - Professional Summary
-   - Work Experience
-   - Projects
-   - Education
-   - Skills
-   - Certifications
-   - Activities
-   - Awards
-   - Publications
-7. If a section does not fit any canonical section name, preserve its original name.
-
-Return:
-{
-  "sections": [
-    {
-      "name": "",
-      "content": ""
-    }
-  ]
-}
-
-Resume:
+        contents=f""""{static_prompt.RESUME_IDENTIFY_SECTION_PROMPT} \n
         GAUTHAM KRISHNA
 9847553597 ⋄ gauthamks2401@gmail.com ⋄ github.com/its-dev24 ⋄ linkedin.com/in/gautham2401/
 WORK EXPERIENCE

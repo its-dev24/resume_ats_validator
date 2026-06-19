@@ -79,3 +79,37 @@ F: 0-59 (Critical Issues)
 Resume sections to analyze:
 
 """
+RESUME_IDENTIFY_SECTION_PROMPT = """Analyze the resume and extract all sections.
+
+Rules:
+1. Return valid JSON only.
+2. Do not return markdown.
+3. Preserve all content exactly as written.
+4. Do not modify, rename, or merge sections.
+5. Extract sections as they appear in the resume.
+6. If a section name doesn't match canonical names, preserve its original name.
+
+Canonical section names (use only if they already exist):
+- Contact Information
+- Professional Summary
+- Work Experience
+- Projects
+- Education
+- Skills
+- Certifications
+- Activities
+- Awards
+- Publications
+
+Return:
+{
+  "sections": [
+    {
+      "name": "",
+      "content": ""
+    }
+  ]
+}
+
+Resume:
+"""
